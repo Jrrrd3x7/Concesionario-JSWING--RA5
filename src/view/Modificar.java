@@ -115,7 +115,8 @@ public class Modificar extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(this, "Todos los campos son obligatorios!");
             return;
         }
-        cd.modificarEmpleado(nombre, newName);
+        Empleado e = cd.buscarPorNombre(nombre);
+        cd.modificarEmpleado(e,newName);
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**

@@ -6,6 +6,7 @@ package view;
 
 import controller.CarDealer;
 import javax.swing.JOptionPane;
+import model.Empleado;
 
 /**
  *
@@ -107,6 +108,10 @@ public class Eliminar extends javax.swing.JDialog {
         if(nombre.isEmpty() && id.isEmpty()){
             JOptionPane.showMessageDialog(this, "Todos los campos son obligatorios!!");
             return;
+        }
+        Empleado e = cd.buscarPorNombre(nombre);
+        if(e!=null){
+        cd.eliminarEmpleado(e);
         }
         
         

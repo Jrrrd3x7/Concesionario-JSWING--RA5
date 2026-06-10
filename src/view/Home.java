@@ -11,14 +11,14 @@ import controller.CarDealer;
  * @author Doqq777
  */
 public class Home extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Home.class.getName());
 
     /**
      * Creates new form Home
      */
     private CarDealer cd;
-    
+
     public Home(CarDealer cd) {
         initComponents();
         this.cd = cd;
@@ -43,6 +43,11 @@ public class Home extends javax.swing.JFrame {
         buscarE = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowClosing(java.awt.event.WindowEvent evt) {
+                formWindowClosing(evt);
+            }
+        });
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jLabel1.setText("Car Dealer");
@@ -166,6 +171,10 @@ public class Home extends javax.swing.JFrame {
         b.setVisible(true);
     }//GEN-LAST:event_buscarEActionPerformed
 
+    private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
+        CarDealer.guardar();
+    }//GEN-LAST:event_formWindowClosing
+
     /**
      * @param args the command line arguments
      */
@@ -190,6 +199,7 @@ public class Home extends javax.swing.JFrame {
         /* Create and display the form */
         CarDealer cd = new CarDealer();
         Home h = new Home(cd);
+        CarDealer.cargar();
         h.setVisible(true);
         h.setLocationRelativeTo(null);
     }

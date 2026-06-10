@@ -4,10 +4,12 @@
  */
 package controller;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
 import model.Empleado;
+import persistencia.Ficheros;
 
 /**
  *
@@ -15,7 +17,20 @@ import model.Empleado;
  */
 public class CarDealer {
 
-    public List<Empleado> empleados = new ArrayList<>();
+    public String nombre;
+    public static List<Empleado> empleados = new ArrayList<>();
+
+    public static void cargar() {
+        try {
+            empleados = Ficheros.cargar();
+        } catch (IOException ex) {
+            System.getLogger(CarDealer.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
+
+    public static void guardar() {
+        Ficheros.guardar((ArrayList<Empleado>) empleados);
+    }
 
     public void agregarEmpleado(Empleado e) {
         if (buscarPorNombre(e.getNombre()) != null) {
@@ -25,6 +40,7 @@ public class CarDealer {
         } else {
             JOptionPane.showMessageDialog(null, "Empleado añadido correctamente");
             empleados.add(e);
+            guardar();
 
         }
     }
@@ -33,17 +49,17 @@ public class CarDealer {
         if (buscarPorNombre(e.getNombre()) != null) {
             JOptionPane.showMessageDialog(null, "Empleado eliminado correctamente");
             empleados.remove(e);
+            guardar();
         } else {
             JOptionPane.showMessageDialog(null, "El empleado no existe");
-            return;
         }
     }
 
-    public void modificarEmpleado(String nombre, String nuevoNombre) {
-        Empleado e = buscarPorNombre(nombre);
+    public void modificarEmpleado(Empleado e, String nuevoNombre) {
         if (e != null) {
             JOptionPane.showMessageDialog(null, "Empleado modificado correctamente!");
             e.setNombre(nuevoNombre);
+            guardar();
         } else if (e == null) {
             JOptionPane.showMessageDialog(null, "El empleado no existe");
             return;
@@ -54,7 +70,7 @@ public class CarDealer {
     public String trabajarTodos() {
         String horario = "";
         for (Empleado e : empleados) {
-            horario += e.getNombre() + e.trabajar() + " €" + "\n";
+            horario += e.getNombre() + e.trabajar() + " horas" + "\n";
         }
         return horario;
     }
